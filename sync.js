@@ -274,22 +274,8 @@ window.MuseumSync = (function () {
     });
   }
 
-    function buildFreshUrl(rawHref) {
-    if (!rawHref || rawHref.includes('logout=1') || rawHref.startsWith('http') || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:')) {
-      return rawHref;
-    }
-
-    const [base, hash] = rawHref.split('#');
-    const [cleanPath, existingQuery] = base.split('?');
-    if (!cleanPath.endsWith('.html')) return rawHref;
-
-    const params = new URLSearchParams(existingQuery || '');
-    const encoded = encodeCompactState();
-    if (encoded) params.set('mdata', encoded);
-    else params.delete('mdata');
-
-    const qs = params.toString();
-    return `${cleanPath}${qs ? '?' + qs : ''}${hash ? '#' + hash : ''}`;
+      function buildFreshUrl(rawHref) {
+    return rawHref;
   }
 
   function attachDataToLinks() {
