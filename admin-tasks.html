@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Редактор квестов и заданий — Музей.Квест</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <a href="index.html" class="logo" style="text-decoration:none;color:inherit;">
+        <div class="logo-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-8h6v8"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-title">Музей.Квест</span>
+          <span class="logo-subtitle">Екатеринбург</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <span class="admin-cabinet-pill">Кабинет</span>
+        <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="admin-tasks-main">
+      <a href="admin-panel.html" class="back-to-cabinet">← Назад в кабинет</a>
+
+      <div class="editor-head">
+        <span class="badge badge-orange-dashed">КОНСТРУКТОР КВЕСТОВ</span>
+        <h1 class="editor-main-title" id="editorQuestHeading">Дом-коммуна на Ленина, 52</h1>
+        <p class="editor-main-desc">Создавайте новые квесты, редактируйте этапы, фото, правильные ответы и всплывающие окна после верного ответа.</p>
+      </div>
+
+      <!-- Панель выбора и создания квестов -->
+      <section class="quest-manager-card">
+        <div class="quest-manager-top">
+          <label class="form-label" for="questSelect">Выбранный квест для редактирования:</label>
+          <button type="button" class="btn-new-quest" id="createNewQuestBtn">+ Новый квест</button>
+        </div>
+
+        <select id="questSelect" class="editor-pill-input quest-select-input"></select>
+
+        <div class="quest-meta-fields">
+          <div class="form-group">
+            <label class="form-label" for="questTitleInput">Название квеста (отображается у гостей)</label>
+            <input type="text" id="questTitleInput" class="editor-pill-input" placeholder="Например: Дом-коммуна на Ленина, 52">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="questDescInput">Приветственное описание квеста в кабинете гостя</label>
+            <textarea id="questDescInput" class="editor-textarea" placeholder="Расскажите гостю, о чём этот квест..."></textarea>
+          </div>
+        </div>
+
+        <div class="quest-manager-actions">
+          <button type="button" class="btn-activate-quest" id="setActiveQuestBtn">✓ Активен для гостей</button>
+          <button type="button" class="btn-delete-quest" id="deleteQuestBtn" hidden>Удалить квест</button>
+        </div>
+      </section>
+
+      <div class="tasks-editor-list" id="tasksEditorList"></div>
+
+      <div class="editor-bottom-actions">
+        <button type="button" class="btn btn-outline btn-add-task" id="addStageBtn">+ Добавить этап</button>
+        <button type="button" class="btn btn-primary btn-save-all" id="saveAllTasksBtn">Сохранить и опубликовать для гостей</button>
+        <div class="global-save-toast" id="globalSaveToast" hidden>✓ Изменения сохранены и отображаются у гостей!</div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="logo logo-footer">
+        <div class="logo-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-8h6v8"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-title">Музей.Квест</span>
+          <span class="logo-subtitle">Екатеринбург</span>
+        </div>
+      </div>
+      <nav class="footer-nav">
+        <a href="page.html">О музее</a>
+        <a href="https://m-i-e.ru" target="_blank" rel="noopener">Официальный сайт</a>
+        <a href="admin.html" class="staff-link">Вход для сотрудников</a>
+      </nav>
+    </footer>
+  </div>
+  <script src="sync.js"></script>
+  <script src="admin-tasks.js"></script>
+</body>
+</html>
+
+
+
+

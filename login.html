@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход и регистрация — Музей.Квест</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <a href="index.html" class="logo" style="text-decoration:none;color:inherit;">
+        <div class="logo-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-8h6v8"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-title">Музей.Квест</span>
+          <span class="logo-subtitle">Екатеринбург</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+        </button>
+        <a href="login.html" class="btn-login btn-login-filled">Войти</a>
+      </div>
+    </header>
+
+    <main class="guest-auth-main">
+      <div class="guest-auth-card">
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" id="tabLogin">Вход</button>
+          <button type="button" class="auth-tab" id="tabRegister">Регистрация</button>
+        </div>
+
+        <!-- Вкладка: ВХОД -->
+        <form class="auth-form" id="guestLoginForm" novalidate>
+          <h1 class="guest-auth-title">С возвращением!</h1>
+          <p class="guest-auth-desc">Войди, чтобы продолжить с того места, где остановился.</p>
+
+          <div class="form-group">
+            <label class="form-label" for="loginEmail">Электронная почта</label>
+            <input type="email" id="loginEmail" class="form-input" autocomplete="off">
+            <span class="field-error" id="loginEmailError" hidden>неверный адрес</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">Пароль</label>
+            <input type="password" id="loginPassword" class="form-input" autocomplete="off">
+            <span class="field-error" id="loginPasswordError" hidden>неверный пароль</span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-submit-auth">Войти</button>
+        </form>
+
+        <!-- Вкладка: РЕГИСТРАЦИЯ -->
+        <form class="auth-form" id="guestRegisterForm" hidden novalidate>
+          <h1 class="guest-auth-title">Стань участником квеста</h1>
+          <p class="guest-auth-desc">Это займёт меньше минуты.</p>
+
+          <div class="form-group">
+            <label class="form-label" for="regFirstName">Имя</label>
+            <input type="text" id="regFirstName" class="form-input" autocomplete="off">
+            <span class="field-error" id="regFirstNameError" hidden>введите имя</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regLastName">Фамилия</label>
+            <input type="text" id="regLastName" class="form-input" autocomplete="off">
+            <span class="field-error" id="regLastNameError" hidden>введите фамилию</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regAge">Возраст (необязательно)</label>
+            <input type="number" id="regAge" class="form-input" min="1" max="120" autocomplete="off">
+            <span class="field-error" id="regAgeError" hidden>до 120</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regEmail">Электронная почта</label>
+            <input type="email" id="regEmail" class="form-input" autocomplete="off">
+            <span class="field-error" id="regEmailError" hidden>неверный адрес</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regPassword">Пароль</label>
+            <input type="password" id="regPassword" class="form-input" autocomplete="off">
+            <span class="field-error" id="regPasswordError" hidden>минимум 4 символа</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regPasswordRepeat">Повтор пароля</label>
+            <input type="password" id="regPasswordRepeat" class="form-input" autocomplete="off">
+            <span class="field-error" id="regPasswordRepeatError" hidden>пароли не совпадают</span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-submit-auth">Зарегистрироваться</button>
+        </form>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="logo logo-footer">
+        <div class="logo-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-8h6v8"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-title">Музей.Квест</span>
+          <span class="logo-subtitle">Екатеринбург</span>
+        </div>
+      </div>
+      <nav class="footer-nav">
+        <a href="page.html">О музее</a>
+        <a href="https://m-i-e.ru" target="_blank" rel="noopener">Официальный сайт</a>
+        <a href="admin.html" class="staff-link">Вход для сотрудников</a>
+      </nav>
+    </footer>
+
+    <!-- Всплывающая плашка с конфетти -->
+    <div class="success-overlay" id="successOverlay" hidden>
+      <div class="confetti-layer">
+        <span class="confetti-piece confetti-rect-yellow" style="top:12%;left:14%;transform:rotate(-20deg);"></span>
+        <span class="confetti-piece confetti-tri-blue" style="top:8%;left:36%;transform:rotate(15deg);"></span>
+        <span class="confetti-piece confetti-circle-purple" style="top:15%;right:24%;"></span>
+        <span class="confetti-piece confetti-rect-pink" style="top:24%;right:14%;transform:rotate(12deg);"></span>
+        <span class="confetti-piece confetti-tri-orange" style="top:30%;left:22%;transform:rotate(-15deg);"></span>
+        <span class="confetti-piece confetti-rect-yellow" style="top:34%;left:48%;transform:rotate(32deg);"></span>
+        <span class="confetti-piece confetti-circle-purple" style="top:26%;right:36%;"></span>
+        <span class="confetti-piece confetti-tri-blue" style="top:46%;left:16%;transform:rotate(20deg);"></span>
+        <span class="confetti-piece confetti-tri-orange" style="top:44%;right:22%;transform:rotate(18deg);"></span>
+        <span class="confetti-piece confetti-rect-yellow" style="top:54%;right:34%;transform:rotate(-25deg);"></span>
+      </div>
+
+      <div class="success-modal">
+        <div class="success-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5.8 11.3 2 22l10.7-3.79"/>
+            <path d="M4 3h.01"/><path d="M22 8h.01"/><path d="M15 2h.01"/><path d="M22 20h.01"/>
+            <path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/>
+            <path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17"/>
+            <path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7"/>
+            <path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"/>
+          </svg>
+        </div>
+        <h2 class="success-title" id="successModalTitle">Регистрация прошла успешно!</h2>
+        <p class="success-desc" id="successModalDesc">Добро пожаловать в музейное приключение.</p>
+        <a href="profile.html" id="toCabinetBtn" class="btn btn-primary success-btn">В личный кабинет →</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="sync.js"></script>
+  <script>
+    (function () {
+      const tabLogin = document.getElementById('tabLogin');
+      const tabRegister = document.getElementById('tabRegister');
+      const loginForm = document.getElementById('guestLoginForm');
+      const registerForm = document.getElementById('guestRegisterForm');
+
+      function resetErrors(form) {
+        form.querySelectorAll('.input-error').forEach(el => el.classList.remove('input-error'));
+        form.querySelectorAll('.field-error').forEach(el => { el.hidden = true; });
+      }
+
+      tabLogin.addEventListener('click', () => {
+        tabLogin.classList.add('active');
+        tabRegister.classList.remove('active');
+        loginForm.hidden = false;
+        registerForm.hidden = true;
+        resetErrors(loginForm);
+      });
+
+      tabRegister.addEventListener('click', () => {
+        tabRegister.classList.add('active');
+        tabLogin.classList.remove('active');
+        loginForm.hidden = true;
+        registerForm.hidden = false;
+        resetErrors(registerForm);
+      });
+
+      document.querySelectorAll('.guest-auth-card input').forEach(inp => {
+        inp.addEventListener('input', () => {
+          inp.classList.remove('input-error');
+          const err = inp.parentElement.querySelector('.field-error');
+          if (err) err.hidden = true;
+        });
+      });
+
+      function saveAndOpenModal(guestName, emailVal, title, desc) {
+        const guestObj = { name: guestName, email: emailVal };
+        try {
+          localStorage.setItem('museum_current_guest', JSON.stringify(guestObj));
+          const log = JSON.parse(localStorage.getItem('museum_guests_log') || '[]');
+          const tasks = JSON.parse(localStorage.getItem('museum_custom_tasks') || '[]');
+          const done = JSON.parse(localStorage.getItem('museum_completed_tasks') || '[]');
+          const total = Array.isArray(tasks) && tasks.length ? tasks.length : 9;
+          const idx = log.findIndex(g => (g.email || g.name) === emailVal);
+          const rec = { name: guestName, email: emailVal, completed: done.length, total: total, online: true };
+          if (idx !== -1) log[idx] = rec; else log.unshift(rec);
+          localStorage.setItem('museum_guests_log', JSON.stringify(log));
+        } catch (e) {}
+
+        if (window.MuseumSync) {
+          window.MuseumSync.set('museum_current_guest', guestObj);
+        }
+
+        document.getElementById('successModalTitle').textContent = title;
+        document.getElementById('successModalDesc').textContent = desc;
+        const overlay = document.getElementById('successOverlay');
+        overlay.hidden = false;
+        overlay.style.display = 'flex';
+      }
+
+      // Вход
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        resetErrors(loginForm);
+
+        const emailInp = document.getElementById('loginEmail');
+        const passInp = document.getElementById('loginPassword');
+        const emailVal = emailInp.value.trim().toLowerCase();
+        const passVal = passInp.value;
+
+        let ok = true;
+        if (!emailVal || !emailVal.includes('@') || !emailVal.includes('.')) {
+          emailInp.classList.add('input-error');
+          document.getElementById('loginEmailError').hidden = false;
+          ok = false;
+        }
+        if (passVal.length < 4) {
+          passInp.classList.add('input-error');
+          document.getElementById('loginPasswordError').hidden = false;
+          ok = false;
+        }
+        if (!ok) return;
+
+        let users = {};
+        try { users = JSON.parse(localStorage.getItem('museum_guest_users') || '{}'); } catch (e) {}
+        if (users[emailVal] && users[emailVal].password && users[emailVal].password !== passVal) {
+          passInp.classList.add('input-error');
+          document.getElementById('loginPasswordError').hidden = false;
+          return;
+        }
+
+        const name = users[emailVal]?.name || (emailVal.split('@')[0].charAt(0).toUpperCase() + emailVal.split('@')[0].slice(1));
+        saveAndOpenModal(name, emailVal, 'Вход выполнен успешно!', 'Добро пожаловать в музейное приключение.');
+      });
+
+      // Регистрация
+      registerForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        resetErrors(registerForm);
+
+        const fName = document.getElementById('regFirstName');
+        const lName = document.getElementById('regLastName');
+        const age = document.getElementById('regAge');
+        const email = document.getElementById('regEmail');
+        const pass = document.getElementById('regPassword');
+        const passRep = document.getElementById('regPasswordRepeat');
+
+        let ok = true;
+        if (fName.value.trim().length < 2) {
+          fName.classList.add('input-error');
+          document.getElementById('regFirstNameError').hidden = false;
+          ok = false;
+        }
+        if (lName.value.trim().length < 2) {
+          lName.classList.add('input-error');
+          document.getElementById('regLastNameError').hidden = false;
+          ok = false;
+        }
+        if (age.value.trim() !== '' && (Number(age.value) < 1 || Number(age.value) > 120)) {
+          age.classList.add('input-error');
+          document.getElementById('regAgeError').hidden = false;
+          ok = false;
+        }
+        const emailVal = email.value.trim().toLowerCase();
+        if (!emailVal || !emailVal.includes('@') || !emailVal.includes('.')) {
+          email.classList.add('input-error');
+          document.getElementById('regEmailError').hidden = false;
+          ok = false;
+        }
+        if (pass.value.length < 4) {
+          pass.classList.add('input-error');
+          document.getElementById('regPasswordError').hidden = false;
+          ok = false;
+        }
+        if (passRep.value !== pass.value || passRep.value.length < 4) {
+          passRep.classList.add('input-error');
+          document.getElementById('regPasswordRepeatError').hidden = false;
+          ok = false;
+        }
+        if (!ok) return;
+
+        const fullName = `${fName.value.trim()} ${lName.value.trim()}`;
+        try {
+          const users = JSON.parse(localStorage.getItem('museum_guest_users') || '{}');
+          users[emailVal] = { name: fullName, email: emailVal, password: pass.value };
+          localStorage.setItem('museum_guest_users', JSON.stringify(users));
+        } catch (e) {}
+
+                saveAndOpenModal(fullName, emailVal, 'Регистрация прошла успешно');
+      });
+    })();
+  </script>
+  <script src="sync.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+

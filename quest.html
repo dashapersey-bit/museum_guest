@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Квест — Дом-коммуна на Ленина, 52</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <a href="index.html" class="logo" style="text-decoration:none;color:inherit;">
+        <div class="logo-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-8h6v8"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-title">Музей.Квест</span>
+          <span class="logo-subtitle">Екатеринбург</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <div class="header-nav-links">
+          <a href="profile.html" class="nav-pill">Кабинет</a>
+          <a href="quest.html" class="nav-pill active">Квест</a>
+        </div>
+        <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="quest-main">
+      <div class="quest-progress-box">
+        <div class="quest-progress-top">
+          <span id="questStepText">Этап 1 из 9</span>
+          <span class="quest-progress-percent" id="questPercentText">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="questProgressBar" style="width: 0%;"></div>
+        </div>
+        <div class="quest-steps-track" id="questDotsTrack"></div>
+      </div>
+
+      <div class="quest-info-card">
+        <div class="quest-image-box" id="questImageBox">
+          <img id="questImage" src="lenina52.jpg" alt="Точка маршрута">
+        </div>
+        <div class="quest-meta-row">
+          <span class="badge badge-orange-dashed" id="questBadge">ТОЧКА 01</span>
+          <span class="quest-level-label">Ленина, 52</span>
+        </div>
+        <h1 class="quest-point-title" id="questTitle">Загрузка задания...</h1>
+        <div class="quest-location-row">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+          <span id="questLocation">Кластер «Л52»</span>
+        </div>
+        <div class="quest-story-text" id="questStory"></div>
+      </div>
+
+      <div class="quest-question-card">
+        <h2 class="quest-question-title" id="questQuestion">Вопрос этапа</h2>
+        <div id="questAnswerArea"></div>
+        <div class="quest-feedback" id="questFeedback" hidden></div>
+        <button type="button" class="btn btn-primary quest-submit-btn" id="questSubmitBtn">Ответить</button>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="logo logo-footer">
+        <div class="logo-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-8h6v8"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-title">Музей.Квест</span>
+          <span class="logo-subtitle">Екатеринбург</span>
+        </div>
+      </div>
+      <nav class="footer-nav">
+        <a href="page.html">О музее</a>
+        <a href="https://m-i-e.ru/l52" target="_blank" rel="noopener">Официальный сайт</a>
+        <a href="admin.html" class="staff-link">Вход для сотрудников</a>
+      </nav>
+    </footer>
+  </div>
+  <script src="sync.js"></script>
+  <script src="quest.js"></script>
+</body>
+</html>
+
+
+

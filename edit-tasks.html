@@ -1,0 +1,184 @@
+ <!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Редактировать задания — Музей.Квест</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .image-upload-actions { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .image-upload-actions .upload-img-btn { width: 100%; padding: 8px 12px; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header class="header">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">🏛</span>
+        <div class="logo-text">
+          <strong>Музей.Квест</strong>
+          <span>Екатеринбург</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <button class="theme-btn" aria-label="Сменить тему">🌙</button>
+        <a href="admin.html" class="btn-login">Кабинет</a>
+        <a href="index.html" class="logout-btn" title="Выйти">↪</a>
+      </div>
+    </header>
+
+    <main class="edit-tasks-page">
+      <a href="admin.html" class="back-link">← Назад в кабинет</a>
+
+      <div class="admin-heading">
+        <span class="badge-dashed">ПАНЕЛЬ СОТРУДНИКА</span>
+        <h1>Редактировать задания</h1>
+        <p class="admin-welcome">
+          Измените текст, сфотографируйте экспонат или приложите снимок из медиатеки и отметьте правильный ответ.
+        </p>
+      </div>
+
+      <div id="tasks-editor-list" class="tasks-editor-list"></div>
+
+      <div class="editor-bottom-actions">
+        <button type="button" id="add-task-btn" class="btn-outline">+ Добавить задание</button>
+        <button type="button" id="save-tasks-btn" class="btn-orange">Сохранить все изменения</button>
+        <button type="button" id="reset-default-btn" class="reset-link-btn">Сбросить к исходным заданиям (Л52)</button>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="logo">
+        <span class="logo-icon">🏛</span>
+        <div class="logo-text logo-text-light">
+          <strong>Музей.Квест</strong>
+          <span>Екатеринбург</span>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="page.html">О музее</a>
+        <a href="https://m-i-e.ru" target="_blank">Официальный сайт</a>
+      </div>
+
+      <a href="login.html" class="staff-link">Вход для сотрудников</a>
+    </div>
+  </footer>
+
+  <div id="save-toast" class="save-toast hidden">✓ Изменения сохранены</div>
+
+  <script src="theme.js"></script>
+  <script src="quest.js"></script>
+  <script>
+    let tasks = JSON.parse(localStorage.getItem('questTasks')) || JSON.parse(JSON.stringify(defaultQuestData));
+    const listContainer = document.getElementById('tasks-editor-list');
+    const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+    function renderTasks() {
+      listContainer.innerHTML = tasks.map((t, i) => `
+        <div class="task-edit-card">
+          <div class="task-edit-header">
+            <span class="task-badge">ЗАДАНИЕ 0${i + 1}</span>
+            ${tasks.length > 1 ? `<button type="button" class="delete-task-btn" onclick="deleteTask(${i})">Удалить</button>` : ''}
+          </div>
+          <div class="form-group"><label class="input-label">Название точки</label><input type="text" class="pill-input t-title" value="${esc(t.title)}"></div>
+          <div class="form-group"><label class="input-label">Место в музее</label><input type="text" class="pill-input t-loc" value="${esc(t.location)}"></div>
+          <div class="form-group"><label class="input-label">Описание задания</label><textarea class="area-input t-extra" rows="3">${esc(t.extraText)}</textarea></div>
+          <div class="form-group"><label class="input-label">Интересный факт</label><textarea class="area-input t-fact" rows="2">${esc(t.fact)}</textarea></div>
+          <div class="form-group">
+            <label class="input-label">Картинка к заданию</label>
+            <div class="image-edit-box">
+              <img src="${t.image || 'lenina52.jpg'}" class="task-preview-img" id="preview-${i}">
+              <div class="image-upload-actions">
+                <label class="upload-img-btn">📷 Сфотографировать<input type="file" accept="image/*" capture="environment" hidden onchange="handleImageUpload(event, ${i})"></label>
+                <label class="upload-img-btn">🖼 Из медиатеки<input type="file" accept="image/*" hidden onchange="handleImageUpload(event, ${i})"></label>
+              </div>
+            </div>
+          </div>
+          <div class="form-group"><label class="input-label">Текст вопроса</label><textarea class="area-input t-q" rows="2">${esc(t.question)}</textarea></div>
+          <div class="form-group" style="margin-bottom:0">
+            <label class="input-label">Варианты ответов (отметьте правильный)</label>
+            <div class="options-edit-list">
+              ${t.options.map((opt, oi) => `
+                <div class="option-edit-row">
+                  <input type="radio" name="correct-${i}" value="${oi}" class="correct-radio" ${t.correctIndex === oi ? 'checked' : ''}>
+                  <input type="text" class="pill-input t-opt" value="${esc(opt)}">
+                </div>`).join('')}
+            </div>
+          </div>
+        </div>`).join('');
+    }
+
+    function syncState() {
+      document.querySelectorAll('.task-edit-card').forEach((card, i) => {
+        tasks[i].title = card.querySelector('.t-title').value.trim();
+        tasks[i].location = card.querySelector('.t-loc').value.trim();
+        tasks[i].extraText = card.querySelector('.t-extra').value.trim();
+        tasks[i].fact = card.querySelector('.t-fact').value.trim();
+        tasks[i].question = card.querySelector('.t-q').value.trim();
+        tasks[i].level = 'Задание ' + (i + 1);
+        tasks[i].options = Array.from(card.querySelectorAll('.t-opt')).map(inp => inp.value.trim());
+        const r = card.querySelector(`input[name="correct-${i}"]:checked`);
+        tasks[i].correctIndex = r ? Number(r.value) : 0;
+      });
+    }
+
+    window.handleImageUpload = (e, i) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement('canvas');
+          const s = Math.min(1, 800 / img.width);
+          c.width = img.width * s; c.height = img.height * s;
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          const dataUrl = c.toDataURL('image/jpeg', 0.78);
+          syncState();
+          tasks[i].image = dataUrl;
+          document.getElementById(`preview-${i}`).src = dataUrl;
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.deleteTask = i => { syncState(); tasks.splice(i, 1); renderTasks(); };
+
+    document.getElementById('add-task-btn').onclick = () => {
+      syncState();
+      tasks.push({ title: `Новое задание № ${tasks.length + 1}`, location: 'Ленина, 52', level: `Задание ${tasks.length + 1}`, fact: '', extraText: '', question: 'Вопрос...', image: 'lenina52.jpg', options: ['А', 'Б', 'В', 'Г'], correctIndex: 0 });
+      renderTasks();
+    };
+
+    document.getElementById('save-tasks-btn').onclick = () => {
+      syncState();
+      localStorage.setItem('questTasks', JSON.stringify(tasks));
+      showToast('✓ Изменения сохранены');
+    };
+
+    document.getElementById('reset-default-btn').onclick = () => {
+      tasks = JSON.parse(JSON.stringify(defaultQuestData));
+      localStorage.setItem('questTasks', JSON.stringify(tasks));
+      renderTasks();
+      showToast('✓ Исходные задания Л52 восстановлены');
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById('save-toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    renderTasks();
+  </script>
+</body>
+</html>
+
+ 
